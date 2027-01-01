@@ -49,7 +49,7 @@ public:
 		std::string my_result;
 
 		const char* my_info = mysql_info(myConn);
-		if ( my_info ) {
+		if ( my_info != nullptr ) {
 			my_result = std::string(my_info);
 		}
 

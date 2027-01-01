@@ -20,6 +20,7 @@ class Extension : public Slang::Extensions::AExtension
 {
 public:
 	Extension();
+	~Extension() override;
 
 public:
 	void initialize( Slang::Extensions::ExtensionNamespace* scope );

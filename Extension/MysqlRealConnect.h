@@ -65,7 +65,7 @@ public:
 			param_port = MYSQL_PORT_DEFAULT;
 		}
 
-		myConn = mysql_real_connect(
+		auto* connected = mysql_real_connect(
 				myConn,
 				param_host.c_str(),
 				param_user.c_str(),
@@ -76,10 +76,13 @@ public:
 				(unsigned long) param_clientflag
 		);
 
-		mMysqlConnections[param_handle] = myConn;
+		if ( connected == nullptr ) {
+			// the handle cannot be used anymore, so we have to release it
+			closeConnection( param_handle );
+		}
 
 		int my_result = 0;
-		if ( myConn ) {
+		if ( connected != nullptr ) {
 			my_result = param_handle;
 		}
 

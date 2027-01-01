@@ -43,7 +43,7 @@ public:
 			throw Common::Exceptions::Exception("no valid mysql result handle: " + std::to_string(param_handle));
 		}
 
-		*result = Runtime::Int32Type( mysql_row_tell( myResult ) );
+		*result = Runtime::Int32Type( currentRowIndex( myResult ) );
 
 		return Runtime::ControlFlow::Normal;
 	}
