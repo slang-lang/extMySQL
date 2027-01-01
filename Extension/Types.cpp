@@ -52,7 +52,7 @@ void closeConnection( int handle )
 
 int currentRowIndex( MYSQL_RES* result )
 {
-	if ( !result->data ) {
+	if ( result->data == nullptr ) {
 		// unbuffered results don't know their rows
 		return 0;
 	}
@@ -60,7 +60,7 @@ int currentRowIndex( MYSQL_RES* result )
 	const auto* current = mysql_row_tell( result );
 
 	int index = 0;
-	for ( const auto* row = result->data->data; row && row != current; row = row->next ) {
+	for ( const auto* row = result->data->data; row != nullptr && row != current; row = row->next ) {
 		++index;
 	}
 

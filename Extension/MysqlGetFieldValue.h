@@ -98,7 +98,7 @@ public:
 			throw Common::Exceptions::Exception("no valid result handle: " + std::to_string(param_handle));
 		}
 
-		if ( !myResult->current_row ) {
+		if ( myResult->current_row == nullptr ) {
 			throw Common::Exceptions::Exception("no valid row");
 		}
 
