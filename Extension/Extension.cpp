@@ -48,6 +48,12 @@ Extension::Extension()
 	mName = "extMySQL (using libMySQL " + std::string( LIBMYSQL_VERSION ) + ")";
 }
 
+Extension::~Extension()
+{
+	// release everything that has been left open
+	closeAll();
+}
+
 void Extension::initialize( Slang::Extensions::ExtensionNamespace* scope )
 {
 	// nothing to do here

@@ -47,7 +47,7 @@ public:
 			throw Common::Exceptions::Exception("no valid mysql connection handle: " + std::to_string(param_handle));
 		}
 
-		mysql_close(myConn);
+		closeConnection( param_handle );
 
 		*result = Runtime::Int32Type(0);
 

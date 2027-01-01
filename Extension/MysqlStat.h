@@ -42,6 +42,9 @@ public:
 		auto param_handle = (*it++).value().toInt();
 
 		auto* myConn = mMysqlConnections[param_handle];
+		if ( !myConn ) {
+			throw Common::Exceptions::Exception("no valid mysql connection handle: " + std::to_string(param_handle));
+		}
 
 		const char* mysql_result = mysql_stat(myConn);
 

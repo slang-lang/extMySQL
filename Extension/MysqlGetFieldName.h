@@ -48,6 +48,10 @@ public:
 			throw Common::Exceptions::Exception("no valid result handle: " + std::to_string(param_handle));
 		}
 
+		if ( param_field_index < 0 || param_field_index >= static_cast<int64_t>( mysql_num_fields( myResult ) ) ) {
+			throw Common::Exceptions::Exception("invalid field index: " + std::to_string(param_field_index));
+		}
+
 		std::string my_result;
 		if ( myResult->fields[param_field_index].name ) {
 			my_result = std::string(myResult->fields[param_field_index].name);

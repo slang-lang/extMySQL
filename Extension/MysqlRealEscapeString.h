@@ -4,6 +4,7 @@
 
 
 // Library includes
+#include <vector>
 
 // Project includes
 #include <Core/Common/Exceptions.h>
@@ -50,11 +51,11 @@ public:
 			throw Common::Exceptions::Exception("no valid mysql connection handle: " + std::to_string(param_handle));
 		}
 
-		char* to = new char[(param_from.length() * 2) + 1];
+		std::vector<char> to( (param_from.length() * 2) + 1 );
 
-		mysql_real_escape_string(myConn, to, param_from.c_str(), param_from.length());
+		mysql_real_escape_string(myConn, to.data(), param_from.c_str(), param_from.length());
 
-		*result = Runtime::StringType(std::string(to));
+		*result = Runtime::StringType(std::string(to.data()));
 
 		return Runtime::ControlFlow::Normal;
 	}

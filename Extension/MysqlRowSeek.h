@@ -48,7 +48,12 @@ public:
 			throw Common::Exceptions::Exception("no valid mysql result!");
 		}
 
-		*result = Runtime::Int32Type( mysql_row_seek(myResult, (MYSQL_ROW_OFFSET)param_offset) );
+		// offsets are row indices, a MYSQL_ROW_OFFSET is a pointer and does not fit into an integer
+		auto previous = currentRowIndex( myResult );
+
+		mysql_data_seek( myResult, static_cast<my_ulonglong>( param_offset < 0 ? 0 : param_offset ) );
+
+		*result = Runtime::Int32Type( previous );
 
 		return Runtime::ControlFlow::Normal;
 	}

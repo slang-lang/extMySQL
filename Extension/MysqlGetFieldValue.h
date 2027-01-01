@@ -55,6 +55,10 @@ public:
 			throw Common::Exceptions::Exception("no valid row");
 		}
 
+		if ( param_field_id < 0 || param_field_id >= static_cast<int64_t>( mysql_num_fields( myResult ) ) ) {
+			throw Common::Exceptions::Exception("invalid field index: " + std::to_string(param_field_id));
+		}
+
 		std::string my_result;
 		if ( row[param_field_id] ) {
 			my_result = std::string(row[param_field_id]);
@@ -92,6 +96,10 @@ public:
 		auto* myResult = mMysqlResults[param_handle];
 		if ( !myResult ) {
 			throw Common::Exceptions::Exception("no valid result handle: " + std::to_string(param_handle));
+		}
+
+		if ( !myResult->current_row ) {
+			throw Common::Exceptions::Exception("no valid row");
 		}
 
 		bool foundField = false;
