@@ -54,7 +54,7 @@ public:
 
 		int my_result = ++mNumMysqlResults;
 		mMysqlResults.insert(std::make_pair(my_result, myResult));
-		mMysqlUnbufferedResults.insert(std::make_pair(my_result, param_handle));
+		unbufferedResults().insert(std::make_pair(my_result, param_handle));
 
 		*result = Runtime::Int32Type(my_result);
 

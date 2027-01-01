@@ -43,7 +43,7 @@ public:
 		auto param_handle = (*it++).value().toInt();
 
 		auto* myResult = mMysqlResults[param_handle];
-		if ( myResult == nullptr && mMysqlUnbufferedResults.erase( param_handle ) > 0 ) {
+		if ( myResult == nullptr && unbufferedResults().erase( param_handle ) > 0 ) {
 			// already released together with its connection
 			return Runtime::ControlFlow::Normal;
 		}
@@ -53,7 +53,7 @@ public:
 
 		mysql_free_result(myResult);
 		mMysqlResults[param_handle] = 0;
-		mMysqlUnbufferedResults.erase( param_handle );
+		unbufferedResults().erase( param_handle );
 
 		return Runtime::ControlFlow::Normal;
 	}

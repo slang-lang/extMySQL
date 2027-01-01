@@ -28,11 +28,10 @@ extern int mNumMysqlResults;
 // unbuffered results (mysql_use_result) still access their connection, so they must not outlive it
 using MysqlUnbufferedResultMap = std::map<int /*result handle*/, int /*connection handle*/>;
 
-extern MysqlUnbufferedResultMap mMysqlUnbufferedResults;
-
 void closeAll();
 void closeConnection( int handle );
-int currentRowIndex( MYSQL_RES* result );
+int currentRowIndex( const MYSQL_RES* result );
+MysqlUnbufferedResultMap& unbufferedResults();
 
 }
 
